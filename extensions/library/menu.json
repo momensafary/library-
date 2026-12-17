@@ -1,0 +1,152 @@
+{
+  "items": [
+    {
+      "name": "Library",
+      "priority": 0,
+      "items": [
+        {
+          "name": "Open Library",
+          "priority": 1,
+          "action": "./bin/kual_launch.sh home"
+        },
+        {
+          "name": "Choose a source",
+          "priority": 2,
+          "action": "./bin/kual_launch.sh picker"
+        },
+        {
+          "name": "Z-Library",
+          "priority": 3,
+          "items": [
+            {
+              "name": "Open Z-Library",
+              "priority": 1,
+              "action": "./bin/kual_launch.sh home zlib"
+            },
+            {
+              "name": "Search",
+              "priority": 2,
+              "action": "./bin/kual_launch.sh search zlib"
+            },
+            {
+              "name": "Recommended",
+              "priority": 3,
+              "action": "./bin/kual_launch.sh recommended zlib"
+            },
+            {
+              "name": "Most popular",
+              "priority": 4,
+              "action": "./bin/kual_launch.sh popular zlib"
+            },
+            {
+              "name": "My books (favorites, downloaded, booklists)",
+              "priority": 5,
+              "action": "./bin/kual_launch.sh mybooks zlib"
+            }
+          ]
+        },
+        {
+          "name": "Anna's Archive",
+          "priority": 4,
+          "items": [
+            {
+              "name": "Open Anna's Archive",
+              "priority": 1,
+              "action": "./bin/kual_launch.sh home anna"
+            },
+            {
+              "name": "Search",
+              "priority": 2,
+              "action": "./bin/kual_launch.sh search anna"
+            },
+            {
+              "name": "Featured",
+              "priority": 3,
+              "action": "./bin/kual_launch.sh popular anna"
+            }
+          ]
+        },
+        {
+          "name": "Downloads",
+          "priority": 5,
+          "action": "./bin/kual_launch.sh downloads"
+        },
+        {
+          "name": "Settings (sources, accounts, downloads...)",
+          "priority": 6,
+          "action": "./bin/kual_launch.sh settings"
+        },
+        {
+          "name": "Setup and maintenance",
+          "priority": 7,
+          "items": [
+            {
+              "name": "Install / update Library",
+              "priority": 1,
+              "action": "./bin/kual_install.sh",
+              "exitmenu": false,
+              "status": false,
+              "refresh": true
+            },
+            {
+              "name": "Auto-discover Z-Library server (background)",
+              "priority": 2,
+              "action": "./bin/kual_op.sh discover",
+              "exitmenu": false,
+              "status": false,
+              "refresh": true
+            },
+            {
+              "name": "Add Home-screen launcher",
+              "priority": 3,
+              "action": "./bin/kual_add_homeapp.sh",
+              "exitmenu": false,
+              "status": false,
+              "refresh": true
+            },
+            {
+              "name": "Remove Home-screen launcher",
+              "priority": 4,
+              "action": "./bin/kual_remove_homeapp.sh",
+              "exitmenu": false,
+              "status": false,
+              "refresh": true
+            },
+            {
+              "name": "Restart daemon",
+              "priority": 5,
+              "action": "./bin/kual_restart.sh",
+              "exitmenu": false,
+              "status": false,
+              "refresh": true
+            },
+            {
+              "name": "Stop Library",
+              "priority": 6,
+              "action": "./bin/kual_stop.sh",
+              "exitmenu": false,
+              "status": false,
+              "refresh": true
+            },
+            {
+              "name": "Uninstall Library",
+              "priority": 7,
+              "action": "./bin/kual_uninstall.sh",
+              "exitmenu": false,
+              "status": false,
+              "refresh": true
+            },
+            {
+              "name": "Status",
+              "priority": 8,
+              "action": "./bin/kual_status.sh",
+              "exitmenu": false,
+              "status": false,
+              "refresh": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<widget id="dev.library.app" version="1.0" viewmodes="application"
+    xmlns="http://www.w3.org/ns/widgets"
+    xmlns:kindle="http://kindle.amazon.com/ns/widget-extensions">
+
+    <name xml:lang="en">Library</name>
+    <description xml:lang="en">Search, browse and download books from Z-Library, Anna's Archive and your own book websites.</description>
+
+    <!-- The single HTML page Mesquite loads for this WAF. -->
+    <content src="index.html" />
+
+    <feature name="http://kindle.amazon.com/apis" required="true">
+        <param name="appmgr" value="yes" />
+        <param name="messaging" value="yes" />
+        <param name="chrome" value="yes" />
+        <param name="gestures" value="yes" />
+    </feature>
+
+    <!-- Tap must stay enabled. Swipe-only mode swallows button presses. -->
+    <kindle:gestures>
+        <kindle:param name="tap" value="yes" />
+        <kindle:param name="swipe" value="yes" />
+    </kindle:gestures>
+
+    <!-- The chrome bar draws the title / close button. Commands to the daemon go over
+         http://127.0.0.1:8744 (no LIPC service is needed). -->
+    <kindle:messaging>
+        <kindle:app name="com.lab126.chromebar" value="yes" />
+    </kindle:messaging>
+
+    <kindle:settings>
+        <kindle:setting name="internetRequired" value="no" />
+        <kindle:setting name="saveContext" value="no" />
+    </kindle:settings>
+</widget>

@@ -1,0 +1,241 @@
+/* Z-Library WAF - monochrome CSS2 layout for Mesquite (old WebKit: no flex/grid, no fixed). */
+@font-face {
+    font-family: "JBMonoNerd";
+    src: url("fonts/JetBrainsMonoNerdFontMono-Regular.ttf");
+}
+html, body { overflow: hidden; height: 100%; }
+.ic, .overlay-icon, .read-pager button .ic { font-family: "JBMonoNerd", monospace; }
+button { cursor: pointer; border: 1px solid #000; background: #fff; color: #000; font: bold 0.72em Arial, sans-serif; padding: 0.5em 0.75em; margin: 0 0.2em 0.2em 0; }
+button:active { background: #000; color: #fff; }
+button:disabled { color: #999; border-color: #aaa; }
+button.on { background: #000; color: #fff; }
+
+.page { padding: 0.3em 0.45em 0.2em; }
+.view { margin: 0; }
+
+.topbar, .readbar { overflow: hidden; border-bottom: 2px solid #000; padding-bottom: 0.3em; margin-bottom: 0.3em; }
+.topbar-left, .readbar-left { float: left; }
+.topbar-right, .readbar-right { float: right; }
+#feed-label { display: inline-block; max-width: 7em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; vertical-align: bottom; }
+
+.error { display: none; margin: 0.3em 0; padding: 0.3em 0.45em; border: 2px solid #000; background: #000; color: #fff; font-size: 0.7em; font-weight: bold; line-height: 1.3em; max-height: 2.6em; overflow: hidden; }
+.sync-status { margin: 0.2em 0 0.3em; padding: 0.25em 0.45em; border: 1px solid #000; font-size: 0.68em; font-weight: bold; line-height: 1.3em; max-height: 3.9em; overflow: hidden; }
+
+/* article rows */
+.row { overflow: hidden; border-bottom: 1px solid #aaa; padding: 0.35em 0.1em; background: #fff; }
+.row:active { background: #ddd; }
+.row-thumb { float: left; width: 3.6em; height: 3.6em; margin-right: 0.55em; border: 1px solid #888; overflow: hidden; background: #eee; }
+.row-thumb img { width: 3.6em; height: 3.6em; }
+.row-thumb .ph { display: block; font-size: 2.2em; line-height: 1.55em; text-align: center; color: #555; }
+.row-rtl .row-thumb { float: right; margin: 0 0 0 0.55em; }
+.row-text { overflow: hidden; }
+.row-title { font-size: 0.8em; line-height: 1.25; font-weight: bold; height: 2.5em; overflow: hidden; word-wrap: break-word; }
+.row.read .row-title { font-weight: normal; color: #444; }
+.row-meta { font-size: 0.6em; color: #444; margin: 0.15em 0; white-space: nowrap; overflow: hidden; }
+.row-sum { font-size: 0.62em; line-height: 1.3; color: #333; height: 2.6em; overflow: hidden; word-wrap: break-word; }
+.row-rtl .row-title, .row-rtl .row-meta, .row-rtl .row-sum { direction: rtl; text-align: right; }
+.empty { font-size: 0.76em; line-height: 1.4; padding: 0.7em 0.2em; word-wrap: break-word; }
+
+.pager { text-align: center; margin: 0.4em 0; font-size: 0.8em; }
+.pager button { margin: 0 0.6em; min-width: 2.6em; }
+
+/* reader */
+.read-title { font: bold 0.95em/1.25 Georgia, serif; margin: 0.15em 0 0.1em; max-height: 2.5em; overflow: hidden; }
+.read-meta { font-size: 0.6em; color: #444; margin-bottom: 0.25em; white-space: nowrap; overflow: hidden; }
+.read-view { overflow: hidden; position: relative; border-top: 1px solid #aaa; border-bottom: 1px solid #aaa; }
+.read-body { font-family: Georgia, serif; }
+.read-body p { margin: 0 0 0.6em; }
+.read-body img { max-width: 100%; height: auto; display: block; margin: 0.4em auto; }
+.read-body h1, .read-body h2, .read-body h3, .read-body h4 { font-size: 1.1em; margin: 0.6em 0 0.3em; }
+.read-body blockquote { margin: 0.5em 1em; font-style: italic; }
+.read-body a { color: #000; text-decoration: underline; }
+.read-body .ar-foot { font: 0.7em Arial, sans-serif; color: #555; margin-top: 1em; word-wrap: break-word; }
+.read-rtl { direction: rtl; text-align: right; }
+.read-pager { text-align: center; margin-top: 0.3em; font-size: 0.85em; }
+.read-pager button { font-size: 0.85em; }
+.read-pos { font: 0.8em "JBMonoNerd", monospace; margin: 0 0.5em; }
+
+/* overlay */
+.overlay { position: absolute; top: 0.4em; left: 0.4em; right: 0.4em; z-index: 10; border: 2px solid #000; background: #fff; padding: 0.55em; min-height: 12em; max-height: 98%; overflow: hidden; }
+.overlay-header { overflow: hidden; border-bottom: 2px solid #000; padding-bottom: 0.4em; margin-bottom: 0.5em; }
+.overlay-title { font-size: 1em; font-weight: bold; line-height: 1.4; margin-right: 2.4em; }
+.overlay .overlay-icon { float: right; width: 2.2em; height: 2.2em; font-size: 0.8em; padding: 0; margin: 0; }
+.pick { border-bottom: 1px solid #aaa; font-size: 0.8em; padding: 0.65em 0.3em; word-wrap: break-word; }
+.pick.selected { background: #000; color: #fff; font-weight: bold; }
+.src { border-bottom: 1px solid #aaa; padding: 0.35em 0.1em 0.2em; overflow: hidden; }
+.src-name { font-size: 0.8em; font-weight: bold; word-wrap: break-word; }
+.src.off .src-name { color: #777; text-decoration: line-through; }
+.src-url { font-size: 0.55em; color: #555; word-wrap: break-word; margin-bottom: 0.2em; }
+.src button { font-size: 0.62em; padding: 0.35em 0.55em; }
+.set { border-bottom: 1px solid #aaa; padding: 0.3em 0.1em; overflow: hidden; font-size: 0.78em; }
+.set-label { float: left; width: 55%; line-height: 2.1em; }
+.set-ctl { float: right; text-align: right; }
+.set-ctl button { margin: 0 0.15em; min-width: 2.2em; font-size: 0.85em; }
+.set-val { display: inline-block; min-width: 3em; text-align: center; font-weight: bold; }
+.form-row { margin: 0.4em 0; font-size: 0.8em; }
+.form-row textarea { width: 96%; height: 7em; border: 1px solid #000; font: 0.9em Arial, sans-serif; }
+.form-row input[type="text"] { width: 80%; border: 1px solid #000; font: 1em Arial, sans-serif; padding: 0.35em 0.3em; }
+.hint { font-size: 0.6em; color: #444; line-height: 1.35; margin: 0.3em 0; }
+.section-title { font-size: 0.7em; font-weight: bold; border-bottom: 2px solid #000; margin: 0.6em 0 0.2em; padding-bottom: 0.15em; }
+.notes { font-size: 0.65em; line-height: 1.4; margin: 0.3em 0; word-wrap: break-word; }
+
+/* ---- Z-Library additions ---- */
+.topbar { position: relative; }
+.title { text-align: center; font-weight: bold; font-size: 0.85em; line-height: 2.2em; margin: 0 7.5em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#dl-badge { font: bold 0.75em Arial, sans-serif; margin-left: 0.25em; }
+.tabs { overflow: hidden; margin: 0 0 0.3em; }
+.tabs button { font-size: 0.62em; padding: 0.4em 0.55em; margin: 0 0.15em 0.15em 0; }
+.menu-btn { display: block; width: 100%; text-align: left; font-size: 0.95em; padding: 0.7em 0.6em; margin: 0 0 0.35em; }
+.menu-btn .ic { display: inline-block; width: 1.6em; }
+.status-line { font-size: 0.62em; color: #333; line-height: 1.4; margin: 0.4em 0; word-wrap: break-word; }
+.mask { font: 0.7em Arial, sans-serif; margin-top: 0.3em; letter-spacing: 0.12em; }
+.mini { font-size: 0.6em; color: #444; line-height: 1.35; word-wrap: break-word; }
+.row .row-title { height: auto; max-height: 2.5em; }
+.row-meta { white-space: normal; max-height: 2.6em; }
+.searchbox { margin: 0.3em 0; font-size: 0.8em; }
+.searchbox input[type="text"] { width: 66%; border: 2px solid #000; font: 1em Arial, sans-serif; padding: 0.4em 0.3em; }
+.hist { border-bottom: 1px solid #aaa; font-size: 0.78em; padding: 0.55em 0.2em; overflow: hidden; }
+.hist .x { float: right; padding: 0 0.6em; font-weight: bold; }
+.bk-top { overflow: hidden; margin-bottom: 0.3em; }
+.bk-cover { float: left; width: 6.5em; height: 9em; margin-right: 0.6em; border: 1px solid #888; overflow: hidden; background: #eee; }
+.bk-cover img { width: 6.5em; }
+.bk-cover .ph { display: block; font-size: 3em; line-height: 2.7em; text-align: center; color: #555; font-family: "JBMonoNerd", monospace; }
+.bk-title { font: bold 0.95em/1.25 Georgia, serif; }
+.bk-author { font-size: 0.75em; margin: 0.2em 0; }
+.bk-facts { font-size: 0.62em; line-height: 1.5; color: #222; }
+.bk-actions button { font-size: 0.78em; display: block; width: 100%; text-align: left; margin: 0 0 0.3em; padding: 0.55em 0.6em; }
+.bar { height: 0.7em; border: 1px solid #000; margin: 0.2em 0; }
+.bar i { display: block; height: 100%; background: #000; }
+.dl { border-bottom: 1px solid #aaa; padding: 0.35em 0.1em; }
+.dl-t { font-size: 0.75em; font-weight: bold; word-wrap: break-word; }
+.dl-s { font-size: 0.6em; color: #333; word-wrap: break-word; }
+.cm { border-bottom: 1px solid #ccc; padding: 0.3em 0; }
+.cm b { font: bold 0.8em Arial, sans-serif; }
+.cm .d { font: 0.6em Arial, sans-serif; color: #555; margin-left: 0.5em; }
+.pick .chk { display: inline-block; width: 1.4em; font-family: "JBMonoNerd", monospace; }
+#overlay-back { float: left; margin-right: 0.4em; }
+.overlay { max-height: 96%; }
+#overlay-body { overflow: hidden; }
+.ov-pager { text-align: center; margin: 0.4em 0 0; font-size: 0.8em; }
+.box { border: 1px solid #000; padding: 0.4em; margin: 0.4em 0; font-size: 0.72em; word-wrap: break-word; }
+
+/* ===================== Library theme (e-ink friendly: hard borders, no gradients) ===================== */
+body { font-family: Georgia, "Times New Roman", serif; }
+button { border: 2px solid #000; border-radius: 0.5em; font: bold 0.7em Arial, sans-serif; padding: 0.55em 0.85em; }
+.topbar { border-bottom: 3px double #000; padding-bottom: 0.4em; margin-bottom: 0.5em; }
+.topbar button { width: 2.6em; height: 2.6em; padding: 0; border-radius: 50%; text-align: center; font-size: 0.74em; margin: 0 0.25em 0 0; }
+.title { font: bold 1.05em/2.2em Georgia, serif; letter-spacing: 0.02em; }
+
+/* home */
+.hero { text-align: center; padding: 0.4em 0 0.8em; }
+.hero-t { font: bold 2.2em/1.1 Georgia, serif; letter-spacing: 0.05em; }
+.hero-s { font: italic 0.74em Georgia, serif; color: #444; margin-top: 0.35em; }
+.mono { display: block; width: 1.9em; height: 1.9em; background: #000; color: #fff; font: bold 1.5em/1.9em Georgia, serif; text-align: center; border-radius: 0.35em; }
+.mono .ic { font-size: 0.8em; }
+.mono-f { background: #fff; color: #000; border: 2px solid #000; width: 1.75em; height: 1.75em; line-height: 1.75em; }
+.mono-add { background: #fff; color: #000; border: 2px dashed #000; width: 1.75em; height: 1.75em; line-height: 1.6em; }
+.hero-src .mono { margin: 0 auto 0.3em; }
+.tile { position: relative; border: 2px solid #000; border-radius: 0.8em; padding: 0.75em 3em 0.75em 4.3em; margin: 0 0.25em 0.7em 0; min-height: 2.9em; box-shadow: 3px 3px 0 #000; background: #fff; }
+.tile .mono { position: absolute; left: 0.7em; top: 50%; margin-top: -1.3em; font-size: 1.2em; }
+.tile-go { position: absolute; right: 0.9em; top: 50%; margin-top: -0.55em; font-size: 1.1em; }
+.tile-t { font: bold 1.02em/1.25 Georgia, serif; }
+.tile-s { font: 0.62em/1.35 Arial, sans-serif; color: #444; margin-top: 0.15em; word-wrap: break-word; }
+.tile-add { border-style: dashed; box-shadow: none; }
+.strip { text-align: center; margin-top: 0.9em; padding-top: 0.7em; border-top: 1px solid #000; }
+.strip button { margin: 0 0.15em; }
+
+/* source menu */
+.mrow { position: relative; padding: 0.75em 2em 0.75em 2.5em; border-bottom: 1px solid #999; }
+.mrow-ic { position: absolute; left: 0.45em; top: 0.7em; font-size: 1.2em; }
+.mrow-go { position: absolute; right: 0.5em; top: 1.05em; color: #555; }
+.mrow-t { font: bold 0.9em/1.3 Georgia, serif; }
+.mrow-s { font: 0.62em/1.35 Arial, sans-serif; color: #444; word-wrap: break-word; }
+
+/* segmented tabs */
+.seg { text-align: center; margin: 0 0 0.5em; }
+.seg button { border-radius: 0; margin: 0; border-right-width: 0; font-size: 0.66em; padding: 0.6em 0.95em; }
+.seg button:first-child { border-radius: 0.5em 0 0 0.5em; }
+.seg button:last-child { border-radius: 0 0.5em 0.5em 0; border-right-width: 2px; }
+.seg button.on { background: #000; color: #fff; }
+
+/* search */
+.searchbox { margin: 0.35em 0; white-space: nowrap; }
+.searchbox input[type="text"] { width: 74%; border: 2px solid #000; border-radius: 0.5em; font: 0.92em Georgia, serif; padding: 0.5em 0.6em; }
+.searchbox .go { width: 2.9em; padding: 0.5em 0; margin-left: 0.3em; font-size: 0.78em; }
+.opts { margin-bottom: 0.4em; }
+.opts button { font-size: 0.6em; padding: 0.45em 0.7em; }
+.crumb { font: 0.64em/1.4 Arial, sans-serif; color: #333; margin: 0.15em 0 0.4em; word-wrap: break-word; }
+button.ghost { border-style: dashed; }
+
+/* rows */
+.row { position: relative; padding: 0.6em 1.7em 0.6em 0.1em; border-bottom: 1px solid #888; }
+.row .go { position: absolute; right: 0.35em; top: 50%; margin-top: -0.55em; color: #555; font-size: 0.9em; }
+.row-thumb { width: 3.1em; height: 4.3em; border: 1px solid #000; border-radius: 0.2em; box-shadow: 2px 2px 0 #999; margin-right: 0.7em; }
+.row-thumb img { width: 3.1em; height: 4.3em; }
+.row-thumb .ph { line-height: 1.9em; font-size: 1.9em; }
+.ficon { height: 3.1em; box-shadow: none; background: #fff; }
+.ficon .ph { line-height: 1.55em; }
+.frow .row-title { line-height: 2.6em; font-size: 0.86em; }
+.row-title { font: bold 0.86em/1.28 Georgia, serif; height: auto; max-height: 3.3em; }
+.row-auth { font: italic 0.72em/1.3 Georgia, serif; color: #333; margin-top: 0.1em; white-space: nowrap; overflow: hidden; }
+.row-meta { font: 0.62em/1.5 Arial, sans-serif; color: #333; margin-top: 0.15em; }
+.row-rtl .row-title, .row-rtl .row-auth { direction: rtl; text-align: right; }
+.chip { display: inline-block; font: bold 0.9em Arial, sans-serif; background: #000; color: #fff; border: 1.5px solid #000; border-radius: 0.3em; padding: 0 0.45em; margin-right: 0.45em; letter-spacing: 0.05em; vertical-align: baseline; }
+.chip-o { background: #fff; color: #000; letter-spacing: 0; }
+.empty { text-align: center; font: italic 0.8em/1.5 Georgia, serif; color: #333; padding: 1.4em 0.5em; }
+.pager { margin: 0.55em 0; }
+.pager button { margin: 0; min-width: 2.8em; }
+.pg { display: inline-block; min-width: 6em; font: bold 0.8em Arial, sans-serif; }
+.hist .hi { color: #555; margin-right: 0.3em; }
+
+/* book page */
+.bk-head { text-align: center; }
+.bk-cover { float: none; display: inline-block; width: 8em; height: 11.2em; margin: 0.2em 0 0.8em; border: 2px solid #000; border-radius: 0.2em; box-shadow: 4px 4px 0 #000; background: #eee; overflow: hidden; }
+.bk-cover img { width: 8em; height: 11.2em; }
+.bk-cover .ph { line-height: 2.4em; font-size: 3.6em; }
+.bk-title { font: bold 1.2em/1.25 Georgia, serif; margin: 0 0.2em; }
+.bk-author { font: italic 0.88em Georgia, serif; margin: 0.25em 0 0.4em; }
+.bk-chips { margin: 0.4em 0 0.7em; font-size: 0.8em; }
+button.primary { display: block; width: 100%; background: #000; color: #fff; font: bold 0.95em Arial, sans-serif; padding: 0.85em 0.5em; border-radius: 0.6em; margin: 0.2em 0 0.6em; text-align: center; box-shadow: 3px 3px 0 #888; }
+button.primary:active { background: #fff; color: #000; }
+button.primary.busy { background: #fff; color: #000; box-shadow: none; }
+button.primary .sub { display: block; font: 0.7em Arial, sans-serif; margin-top: 0.15em; }
+.btn-grid { margin-bottom: 0.4em; }
+.btn-grid button { width: 48.5%; margin: 0 1% 0.45em 0; text-align: center; font-size: 0.72em; box-sizing: border-box; }
+.okbox, .errbox { border: 2px solid #000; border-radius: 0.6em; padding: 0.55em 0.7em; font: 0.74em/1.4 Arial, sans-serif; margin: 0.25em 0 0.6em; word-wrap: break-word; }
+.errbox { background: #000; color: #fff; }
+.facts { width: 100%; border-collapse: collapse; font: 0.7em/1.4 Arial, sans-serif; margin-top: 0.4em; }
+.fk { color: #555; width: 28%; padding: 0.35em 0.2em; border-top: 1px solid #bbb; vertical-align: top; }
+.fv { padding: 0.35em 0.2em; border-top: 1px solid #bbb; word-wrap: break-word; }
+
+/* overlay + settings */
+.overlay { border-radius: 0.8em; box-shadow: 4px 4px 0 #000; }
+.overlay-title { font: bold 1.05em/1.4 Georgia, serif; }
+.section-title { font: bold 0.62em Arial, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; border-bottom: 2px solid #000; margin: 0.9em 0 0.1em; padding-bottom: 0.2em; color: #222; }
+.pick { border-bottom: 1px solid #bbb; font: 0.85em/1.3 Georgia, serif; padding: 0.7em 0.35em; }
+.pick .mask { font: 0.7em Arial, sans-serif; margin-top: 0.3em; letter-spacing: 0.12em; }
+.mini { display: block; font-family: Arial, sans-serif; }
+.pick button { font-size: 0.7em; margin-top: 0.3em; }
+.sw { float: right; font: bold 0.68em Arial, sans-serif; border: 2px solid #000; border-radius: 1em; padding: 0.1em 0.75em; min-width: 2.3em; text-align: center; margin-left: 0.5em; }
+.sw.on { background: #000; color: #fff; }
+.errbox + .hint, .hint { font-family: Arial, sans-serif; }
+
+/* polish */
+.tabs { border: 0; padding: 0; }
+.tabs:empty { display: none; }
+.btn-grid button { width: 49%; margin: 0 2% 0.45em 0; }
+.btn-grid button:nth-child(2n) { margin-right: 0; }
+.row-rtl .go { right: auto; left: 0.35em; }
+.row-rtl { padding: 0.6em 0.1em 0.6em 1.7em; }
+.crumb { direction: ltr; }
+
+/* scrolling bars, description, forms */
+.sbar { text-align: center; margin: 0.4em 0; }
+.sbar button { margin: 0 0.3em; min-width: 5em; }
+#screen { overflow: hidden; }
+.desc { font: 0.8em/1.55 Georgia, serif; margin: 0.3em 0 0.5em; word-wrap: break-word; }
+.form-row textarea, .form-row input { border: 2px solid #000; border-radius: 0.5em; padding: 0.4em 0.5em; font-family: Arial, sans-serif; }
+.opts { margin: 0.2em 0 0.4em; }
+.crumb button { font-size: 0.9em; padding: 0.2em 0.6em; margin-left: 0.4em; }
+.pick.selected .mask { font: 0.7em Arial, sans-serif; margin-top: 0.3em; letter-spacing: 0.12em; }
+.mini { color: #fff; }

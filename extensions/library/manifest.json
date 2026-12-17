@@ -1,0 +1,16 @@
+{
+  "manifest_version": 2,
+  "id": "library",
+  "name": "Z-Library",
+  "author": "Library KUAL",
+  "description": "Library: search, browse and download books from Z-Library, Anna's Archive and your own sources",
+  "version": [
+    0,
+    3,
+    4
+  ],
+  "dependencies": [],
+  "supported_platforms": [
+    "kindlehf"
+  ]
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Library</title>
+<link rel="stylesheet" type="text/css" href="waf-base.css?v=0.3.4">
+<link rel="stylesheet" type="text/css" href="style.css?v=0.3.4">
+</head>
+<body>
+<div class="page">
+
+    <div class="topbar">
+        <div class="topbar-left">
+            <button id="btn-back" type="button" title="Back" aria-label="Back"><span class="ic">&#xF053;</span></button>
+            <button id="btn-home" type="button" title="Menu" aria-label="Menu"><span class="ic">&#xF015;</span></button>
+        </div>
+        <div class="topbar-right">
+            <button id="btn-dl" type="button" title="Downloads" aria-label="Downloads"><span class="ic">&#xF019;</span><span id="dl-badge"></span></button>
+            <button id="btn-settings" type="button" title="Settings" aria-label="Settings"><span class="ic">&#xF013;</span></button>
+        </div>
+        <div id="title" class="title">Library</div>
+    </div>
+    <div id="error" class="error"></div>
+    <div id="busy" class="sync-status" style="display:none"></div>
+    <div id="tabs" class="tabs"></div>
+
+    <div id="screen"></div>
+    <div id="pager" class="pager"></div>
+    <div id="scrollbar" class="sbar"></div>
+
+    <div id="view-text" style="display:none">
+        <div id="text-title" class="read-title"></div>
+        <div id="read-view" class="read-view"><div id="read-body" class="read-body"></div></div>
+        <div class="read-pager">
+            <button id="btn-fs-" type="button" aria-label="Smaller text">A-</button>
+            <button id="btn-fs+" type="button" aria-label="Larger text">A+</button>
+            <button id="btn-prev-page" type="button" aria-label="Previous page"><span class="ic">&#xF053;</span></button>
+            <span id="read-pos" class="read-pos">1 / 1</span>
+            <button id="btn-next-page" type="button" aria-label="Next page"><span class="ic">&#xF054;</span></button>
+        </div>
+    </div>
+</div>
+
+<div id="overlay" class="overlay" style="display:none">
+    <div class="overlay-header">
+        <button id="overlay-close" type="button" class="overlay-icon" title="Close" aria-label="Close">&#xF00D;</button>
+        <button id="overlay-back" type="button" class="overlay-icon" title="Back" aria-label="Back">&#xF053;</button>
+        <div class="overlay-title" id="overlay-title">Settings</div>
+    </div>
+    <div id="overlay-body"></div>
+    <div id="ov-scrollbar" class="sbar"></div>
+</div>
+
+<script type="text/javascript" src="waf-base.js?v=0.3.4"></script>
+<script type="text/javascript" src="catalog.js?v=0.3.4"></script>
+<script type="text/javascript" src="app.js?v=0.3.4"></script>
+</body>
+</html>

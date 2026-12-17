@@ -1,0 +1,15 @@
+{
+  "sources": [
+    {
+      "id": "islamport",
+      "name": "Arabic Kindle Books",
+      "type": "folder",
+      "url": "http://www.islamport.com/kindle/",
+      "index_books": true,
+      "index_authors": true,
+      "index_opf": true,
+      "index_depth": 2,
+      "author_level": 0
+    }
+  ]
+}
