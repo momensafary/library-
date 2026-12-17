@@ -1,0 +1,4 @@
+# built by source/librarybuild.sh
+extensions/library/library/sbin/libraryd
+library-kual.zip
+*.tmp
